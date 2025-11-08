@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ausbildung und Formationsweg der Säkularen Karmeliten (OCDS) in Deutschland. Umfassende Ressourcen zur karmelitanischen Spiritualität, Gebet und Formation.">
+  <title>OCDS Formation Deutschland</title>
+  
+  <style>
+    /* ===================================================================
+       OCDS Formation Deutschland - Styles
+       =================================================================== */
+    
+    :root {
+      --karmel-braun: #5d4037;
+      --karmel-braun-hell: #8d6e63;
+      --karmel-braun-dunkel: #3e2723;
+      --creme: #faf8f3;
+      --creme-dunkel: #f5f2e8;
+      --gruen: #7a8f6f;
+      --gruen-hell: #a8b89f;
+      --gold: #c9a961;
+      --text-dunkel: #2c2419;
+      --text-mittel: #5a4a3a;
+      --weiss: #ffffff;
+      --grau-hell: #e8e5df;
+      --grau: #c4bfb6;
+      
+      --abstand-xs: 0.5rem;
+      --abstand-sm: 1rem;
+      --abstand-md: 1.5rem;
+      --abstand-lg: 2rem;
+      --abstand-xl: 3rem;
+      
+      --border-radius: 4px;
+      --box-shadow: 0 2px 8px rgba(93, 64, 55, 0.08);
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --karmel-braun: #8d6e63;
+        --karmel-braun-hell: #a1887f;
+        --karmel-braun-dunkel: #5d4037;
+        --creme: #1e1b17;
+        --creme-dunkel: #141210;
+        --gruen: #8fa881;
+        --gold: #d4b36a;
+        --text-dunkel: #e8e5df;
+        --text-mittel: #c4bfb6;
+        --weiss: #0f0d0b;
+        --grau-hell: #2c2820;
+        --grau: #3e3932;
+      }
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Georgia', serif;
+      font-size: 1.125rem;
+      line-height: 1.7;
+      color: var(--text-dunkel);
+      background-color: var(--creme);
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Arial', sans-serif;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: var(--abstand-md);
+      color: var(--karmel-braun-dunkel);
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: var(--abstand-sm);
+    }
+    
+    h2 {
+      font-size: 2rem;
+      margin-top: var(--abstand-xl);
+    }
+    
+    h3 {
+      font-size: 1.5rem;
+      margin-top: var(--abstand-lg);
+      color: var(--karmel-braun);
+    }
+    
+    h4 {
+      font-size: 1.25rem;
+      margin-top: var(--abstand-md);
+    }
+    
+    p {
+      margin-bottom: var(--abstand-md);
+    }
+    
+    a {
+      color: var(--karmel-braun);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      cursor: pointer;
+    }
+    
+    a:hover {
+      color: var(--gold);
+    }
+    
+    ul, ol {
+      margin-left: 2rem;
+      margin-bottom: var(--abstand-md);
+    }
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--abstand-md);
+    }
+    
+    .content-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Header */
+    .site-header {
+      background-color: var(--karmel-braun-dunkel);
+      color: var(--creme);
+      padding: var(--abstand-md) 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .site-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .site-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--creme);
+      cursor: pointer;
+    }
+    
+    .main-nav {
+      display: flex;
+      gap: var(--abstand-sm);
+      flex-wrap: wrap;
+    }
+    
+    .main-nav a {
+      color: var(--creme);
+      text-decoration: none;
+      padding: var(--abstand-xs) var(--abstand-sm);
+      border-radius: var(--border-radius);
+      transition: background-color 0.2s;
+    }
+    
+    .main-nav a:hover,
+    .main-nav a.active {
+      background-color: var(--karmel-braun);
+      color: var(--gold);
+    }
+    
+    .nav-toggle {
+      display: none;
+      background: var(--karmel-braun);
+      border: none;
+      color: var(--creme);
+      font-size: 1.5rem;
+      padding: var(--abstand-xs) var(--abstand-sm);
+      cursor: pointer;
+      border-radius: var(--border-radius);
+    }
+    
+    /* Main Content */
+    .site-main {
+      min-height: 70vh;
+      padding: var(--abstand-xl) 0;
+    }
+    
+    .section {
+      display: none;
+    }
+    
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Tiles */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--abstand-md);
+      margin: var(--abstand-xl) 0;
+    }
+    
+    .tile {
+      background: var(--weiss);
+      border: 2px solid var(--grau-hell);
+      border-radius: var(--border-radius);
+      padding: var(--abstand-lg);
+      text-align: center;
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    
+    .tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 16px rgba(93, 64, 55, 0.12);
+      border-color: var(--gold);
+    }
+    
+    .tile-icon {
+      font-size: 3rem;
+      margin-bottom: var(--abstand-sm);
+    }
+    
+    .tile h3 {
+      margin-top: 0;
+      margin-bottom: var(--abstand-sm);
+      color: var(--karmel-braun);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: var(--abstand-sm) var(--abstand-lg);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--border-radius);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: Arial, sans-serif;
+    }
+    
+    .btn-primary {
+      background-color: var(--karmel-braun);
+      color: var(--creme);
+      border-color: var(--karmel-braun);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--karmel-braun-dunkel);
+      color: var(--gold);
+    }
+    
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--karmel-braun);
+      border-color: var(--karmel-braun);
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--karmel-braun);
+      color: var(--creme);
+    }
+    
+    /* CTA Box */
+    .cta-box {
+      background: linear-gradient(135deg, var(--gruen-hell), var(--gruen));
+      color: var(--weiss);
+      padding: var(--abstand-xl);
+      border-radius: var(--border-radius);
+      margin: var(--abstand-xl) 0;
+      text-align: center;
+    }
+    
+    .cta-box h2 {
+      color: var(--weiss);
+      margin-top: 0;
+      border: none;
+    }
+    
+    /* Info Boxes */
+    .info-box {
+      border-left: 4px solid var(--gold);
+      background-color: var(--creme-dunkel);
+      padding: var(--abstand-md);
+      margin: var(--abstand-lg) 0;
+      border-radius: var(--border-radius);
+    }
+    
+    .info-box.praxis {
+      border-left-color: var(--gruen);
+    }
+    
+    .info-box.theologie {
+      border-left-color: var(--karmel-braun);
+    }
+    
+    .info-box.normen {
+      border-left-color: var(--gold);
+    }
+    
+    .info-box.vorsicht {
+      border-left-color: #b85450;
+    }
+    
+    .info-box-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: var(--abstand-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--karmel-braun-dunkel);
+    }
+    
+    /* Blockquotes */
+    blockquote {
+      border-left: 4px solid var(--karmel-braun);
+      padding-left: var(--abstand-md);
+      margin: var(--abstand-lg) 0;
+      font-style: italic;
+      color: var(--text-mittel);
+      position: relative;
+    }
+    
+    blockquote::before {
+      content: '"';
+      font-size: 3rem;
+      color: var(--gold);
+      position: absolute;
+      left: -10px;
+      top: -10px;
+      opacity: 0.3;
+    }
+    
+    blockquote cite {
+      display: block;
+      margin-top: var(--abstand-sm);
+      font-style: normal;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--karmel-braun);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--abstand-lg) 0;
+      font-size: 1rem;
+    }
+    
+    thead {
+      background-color: var(--karmel-braun-dunkel);
+      color: var(--creme);
+    }
+    
+    th, td {
+      padding: var(--abstand-sm);
+      text-align: left;
+      border-bottom: 1px solid var(--grau-hell);
+    }
+    
+    th {
+      font-weight: 600;
+    }
+    
+    tbody tr:hover {
+      background-color: var(--creme-dunkel);
+    }
+    
+    .studienplan-tabelle {
+      overflow-x: auto;
+    }
+    
+    /* Timer */
+    .timer-container {
+      background: var(--weiss);
+      border: 2px solid var(--karmel-braun);
+      border-radius: var(--border-radius);
+      padding: var(--abstand-xl);
+      text-align: center;
+      margin: var(--abstand-lg) 0;
+    }
+    
+    .timer-display {
+      font-size: 4rem;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+      color: var(--karmel-braun);
+      margin: var(--abstand-md) 0;
+    }
+    
+    .timer-controls {
+      display: flex;
+      gap: var(--abstand-sm);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: var(--abstand-md);
+    }
+    
+    /* Footer */
+    .site-footer {
+      background-color: var(--karmel-braun-dunkel);
+      color: var(--creme);
+      padding: var(--abstand-xl) 0 var(--abstand-md);
+      margin-top: var(--abstand-xl);
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--abstand-lg);
+      margin-bottom: var(--abstand-lg);
+    }
+    
+    .footer-section h4 {
+      color: var(--gold);
+      margin-bottom: var(--abstand-sm);
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid var(--karmel-braun);
+      padding-top: var(--abstand-md);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--grau);
+    }
+    
+    /* Glossar */
+    .glossar-term {
+      border-bottom: 1px dotted var(--karmel-braun);
+      cursor: help;
+      position: relative;
+    }
+    
+    .glossar-definition {
+      display: none;
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      background: var(--karmel-braun-dunkel);
+      color: var(--creme);
+      padding: var(--abstand-sm);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      width: 300px;
+      z-index: 100;
+      font-size: 0.9rem;
+      margin-bottom: var(--abstand-xs);
+    }
+    
+    .glossar-term:hover .glossar-definition {
+      display: block;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      html {
+        font-size: 14px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .nav-toggle {
+        display: block;
+      }
+      
+      .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        margin-top: var(--abstand-sm);
+      }
+      
+      .main-nav.active {
+        display: flex;
+      }
+      
+      .timer-display {
+        font-size: 3rem;
+      }
+      
+      .tile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Print */
+    @media print {
+      .site-header,
+      .site-footer,
+      .nav-toggle,
+      .btn {
+        display: none !important;
+      }
+      
+      body {
+        font-size: 12pt;
+        color: black;
+        background: white;
+      }
+    }
+    
+    /* Utilities */
+    .text-center {
+      text-align: center;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .lead {
+      font-size: 1.3rem;
+      color: var(--text-mittel);
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title" onclick="showSection('start')">OCDS Formation Deutschland</h1>
+      <button class="nav-toggle" onclick="toggleNav()" aria-label="Menü">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a onclick="showSection('start')" class="active">Start</a>
+        <a onclick="showSection('spiritualitaet')">Spiritualität</a>
+        <a onclick="showSection('leben')">Leben</a>
+        <a onclick="showSection('heilige')">Heilige</a>
+        <a onclick="showSection('gebet')">Gebet</a>
+        <a onclick="showSection('studienwege')">Studienwege</a>
+        <a onclick="showSection('faq')">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <!-- START SECTION -->
+      <div id="start" class="section active">
+        <div class="content-wrapper">
+          <h1>Willkommen bei der OCDS-Formation Deutschland</h1>
+          
+          <p class="lead">
+            Der <strong>Säkulare Orden der Unbeschuhten Karmeliten</strong> (Ordo Carmelitarum Discalceatorum Saecularis, OCDS) ist eine Gemeinschaft von Laien und Klerikern, die nach der Regel und dem Geist des Karmel in ihrem weltlichen Leben streben.
+          </p>
+
+          <section style="margin: 3rem 0;">
+            <h2>Was ist der Karmel?</h2>
+            
+            <p>Der Karmel ist ein kontemplativer Orden der katholischen Kirche mit einer über 800-jährigen Geschichte. Sein Name leitet sich vom Berg Karmel in Israel ab, wo im 12. Jahrhundert Eremiten ein Leben des Gebets und der Stille führten.</p>
+            
+            <p>Die karmelitanische Spiritualität wurde durch die großen Reformer und Heiligen des 16. Jahrhunderts geprägt: <strong>Teresa von Ávila</strong> und <strong>Johannes vom Kreuz</strong>. Sie erneuerten den Orden und hinterließen ein reiches geistliches Erbe, das bis heute Menschen auf ihrem Weg zu Gott begleitet.</p>
+            
+            <div class="info-box theologie">
+              <div class="info-box-title">Vier Säulen des karmelitanischen Lebens</div>
+              <ul style="margin-bottom: 0;">
+                <li><strong>Kontemplation:</strong> Inneres Gebet und liebende Aufmerksamkeit auf Gott</li>
+                <li><strong>Gebet:</strong> Liturgie der Stunden, Eucharistie, lectio divina</li>
+                <li><strong>Gemeinschaft:</strong> Geschwisterliche Verbundenheit und gegenseitige Unterstützung</li>
+                <li><strong>Apostolat:</strong> Zeugnis und Dienst in Familie, Beruf und Gesellschaft</li>
+              </ul>
+            </div>
+
+            <blockquote>
+              Das <span class="glossar-term">innere Gebet<span class="glossar-definition">Stilles, betendes Verweilen in der Gegenwart Gottes ohne viele Worte</span></span> ist nichts anderes, als ein Umgang in Freundschaft; ein häufiges Alleinsein mit dem, von dem wir wissen, dass er uns liebt.
+              <cite>Teresa von Ávila, Autobiographie 8,5</cite>
+            </blockquote>
+          </section>
+
+          <section style="margin: 3rem 0;">
+            <h2>Wer sind die Säkularen Karmeliten?</h2>
+            
+            <p>Die Säkularen Karmeliten (OCDS) leben die karmelitanische Spiritualität inmitten der Welt. Sie sind <strong>keine Ordensleute im klassischen Sinn</strong>, sondern Frauen und Männer jeden Alters und Standes, die sich nach einer Zeit der Formation durch das Versprechen (Profess) an den Orden binden.</p>
+            
+            <p>Säkulare Karmeliten:</p>
+            <ul>
+              <li>Leben in ihren Familien und üben ihre weltlichen Berufe aus</li>
+              <li>Pflegen täglich das innere Gebet (mindestens 30 Minuten)</li>
+              <li>Beten die Liturgie der Stunden</li>
+              <li>Treffen sich monatlich in Gemeinschaften zur Eucharistie, zum Austausch und zur geistlichen Bildung</li>
+              <li>Studieren die Schriften der Karmelheiligen</li>
+              <li>Legen nach einer mehrjährigen Formation zeitliche und später ewige Profess ab</li>
+            </ul>
+
+            <div class="info-box praxis">
+              <div class="info-box-title">Praktisch gesprochen</div>
+              <p>Das Leben als Säkularer Karmelit bedeutet: Inmitten der täglichen Aufgaben – Beruf, Familie, gesellschaftliche Verpflichtungen – einen <strong>Raum der Stille</strong> bewahren, in dem die Seele Gott begegnen kann. Es geht nicht darum, die Welt zu verlassen, sondern sie mit <strong>geläutertem Herzen</strong> zu durchdringen.</p>
+            </div>
+          </section>
+
+          <h2 class="text-center" style="margin-top: 3rem;">Entdecken Sie die Website</h2>
+          <p class="text-center" style="color: var(--text-mittel); margin-bottom: 2rem;">
+            Wählen Sie einen Bereich, um mehr zu erfahren:
+          </p>
+
+          <div class="tile-grid">
+            <div class="tile" onclick="showSection('spiritualitaet')">
+              <div class="tile-icon">✝</div>
+              <h3>Karmelitanische Spiritualität</h3>
+              <p><span class="glossar-term">Gottesgegenwart<span class="glossar-definition">Übung, sich der liebenden Nähe Gottes in jedem Augenblick bewusst zu werden</span></span>, inneres Gebet, <span class="glossar-term">nada<span class="glossar-definition">Spanisch für "nichts". Bei Johannes vom Kreuz: Loslassen aller Anhänglichkeiten</span></span></p>
+            </div>
+
+            <div class="tile" onclick="showSection('leben')">
+              <div class="tile-icon">🕊</div>
+              <h3>Leben als Säkularer Karmelit</h3>
+              <p>Alltag, Gebetszeiten, Gemeinschaft, <span class="glossar-term">Apostolat<span class="glossar-definition">Sendung und Zeugnis im eigenen Lebensumfeld</span></span></p>
+            </div>
+
+            <div class="tile" onclick="showSection('heilige')">
+              <div class="tile-icon">⭐</div>
+              <h3>Heilige des Karmel</h3>
+              <p>Teresa, Johannes, Therese, Edith Stein, Elisabeth</p>
+            </div>
+
+            <div class="tile" onclick="showSection('gebet')">
+              <div class="tile-icon">🙏</div>
+              <h3>Gebetspraxis</h3>
+              <p>Anleitungen zu innerem Gebet, <span class="glossar-term">lectio divina<span class="glossar-definition">Geistliche Schriftlesung in vier Schritten: Lesen, Betrachten, Beten, Schauen</span></span></p>
+            </div>
+
+            <div class="tile" onclick="showSection('studienwege')">
+              <div class="tile-icon">📚</div>
+              <h3>Studienwege</h3>
+              <p>12-Wochen-Einführung, Kandidatur, 24-Monats-Formation</p>
+            </div>
+
+            <div class="tile" onclick="showSection('faq')">
+              <div class="tile-icon">❓</div>
+              <h3>FAQ & Kontakt</h3>
+              <p>Häufige Fragen, Beitrittsprozess</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPIRITUALITÄT SECTION -->
+      <div id="spiritualitaet" class="section">
+        <div class="content-wrapper">
+          <h1>Karmelitanische Spiritualität</h1>
+          
+          <p class="lead">Die karmelitanische Spiritualität ist geprägt von der Sehnsucht nach der unmittelbaren Gegenwart Gottes und dem Weg der inneren Läuterung.</p>
+
+          <h2>Kernthemen</h2>
+
+          <h3>Die Gegenwart Gottes (Bruder Lorenz)</h3>
+          <p>Die "Übung der Gegenwart Gottes" ist eine beständige Achtsamkeit auf die Nähe des Herrn in allen Tätigkeiten des Alltags. Bruder Lorenz von der Auferstehung (1614-1691), ein einfacher Laienbruder im Karmel, lebte diese Praxis in seiner Arbeit in der Klosterküche.</p>
+          
+          <div class="info-box praxis">
+            <div class="info-box-title">Praktische Übung</div>
+            <p>Beginnen Sie mit drei Momenten am Tag (morgens, mittags, abends), in denen Sie sich für 1-2 Minuten bewusst machen: "Gott ist hier. Ich bin in seiner Gegenwart." Lassen Sie diese Momente sich über den Tag ausbreiten.</p>
+          </div>
+
+          <h3>Nada - Das Nichts (Johannes vom Kreuz)</h3>
+          <p>Johannes vom Kreuz (1542-1591) lehrt den Weg der Läuterung durch das "nada" - das Nichts. Es geht um die Loslösung von allen geschaffenen Dingen, nicht aus Verachtung der Schöpfung, sondern um Gott allein zu besitzen.</p>
+          
+          <blockquote>
+            Um zum Besitz des Ganzen zu gelangen, sollst du nichts besitzen wollen in irgend etwas. Um zum Sein des Ganzen zu gelangen, sollst du nichts sein wollen in irgend etwas.
+            <cite>Johannes vom Kreuz, Aufstieg zum Berge Karmel I, 13,11</cite>
+          </blockquote>
+
+          <h3>Geistliche Kindheit (Therese von Lisieux)</h3>
+          <p>Therese von Lisieux (1873-1897) entdeckte den "kleinen Weg" - den Weg des kindlichen Vertrauens. Nicht große asketische Leistungen, sondern die liebende Hingabe in den kleinen Dingen des Alltags führen zu Gott.</p>
+          
+          <div class="info-box theologie">
+            <div class="info-box-title">Thereses Aufzug</div>
+            <p>Therese verglich sich mit einem kleinen Kind, das die Treppe zum Vater nicht hinaufsteigen kann. Der Vater selbst muss kommen und es hochheben. So ist es mit uns: Wir müssen nur die Arme ausstrecken - Gott hebt uns empor.</p>
+          </div>
+
+          <h3>Die Wohnungen der Seele (Teresa von Ávila)</h3>
+          <p>In ihrem Meisterwerk "Die Wohnungen" (oder "Die innere Burg") beschreibt Teresa den Weg der Seele zu Gott in sieben Stufen, wie sieben Wohnungen einer Burg. Jede Wohnung bringt tiefere Vereinigung mit Gott.</p>
+
+          <h3>Demut und Selbsterkenntnis</h3>
+          <p>Teresa betont immer wieder: Selbsterkenntnis ist der Anfang aller Weisheit. Wir müssen uns selbst kennen - unsere Schwächen, Leidenschaften, Illusionen -, um den wahren Gott zu finden und nicht ein Götze unserer Vorstellung.</p>
+
+          <div class="cta-box">
+            <h2>Vertiefen Sie Ihr Wissen</h2>
+            <p>Erkunden Sie unsere Studienwege, um systematisch in die karmelitanische Spiritualität einzutauchen.</p>
+            <a class="btn btn-primary" onclick="showSection('studienwege')">Zu den Studienwegen</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEBEN SECTION -->
+      <div id="leben" class="section">
+        <div class="content-wrapper">
+          <h1>Leben als Säkularer Karmelit in Deutschland</h1>
+          
+          <p class="lead">Wie gestaltet sich der Alltag eines Mitglieds des OCDS konkret?</p>
+
+          <h2>Tagesstruktur</h2>
+          
+          <h3>Gebetszeiten</h3>
+          <ul>
+            <li><strong>Inneres Gebet:</strong> Mindestens 30 Minuten täglich in Stille</li>
+            <li><strong>Liturgie der Stunden:</strong> Mindestens Laudes und Vesper</li>
+            <li><strong>Eucharistie:</strong> So oft wie möglich, mindestens sonntags</li>
+            <li><strong>Rosenkranz:</strong> Empfohlen, besonders zur Ehre Mariens</li>
+          </ul>
+
+          <div class="info-box praxis">
+            <div class="info-box-title">Beispiel-Tagesplan</div>
+            <p><strong>6:00</strong> - Aufstehen, Laudes<br>
+            <strong>6:30</strong> - 30 Min inneres Gebet<br>
+            <strong>7:30-17:00</strong> - Beruf/Familie (mit Momenten der Gottesgegenwart)<br>
+            <strong>12:00</strong> - Mittagsgebet (kurz)<br>
+            <strong>18:00</strong> - Vesper<br>
+            <strong>21:30</strong> - Komplet, Gewissenserforschung<br>
+            <strong>22:00</strong> - Nachtruhe</p>
+          </div>
+
+          <h2>Gemeinschaft</h2>
+          
+          <p>Säkulare Karmeliten treffen sich in der Regel einmal monatlich in ihrer örtlichen Gemeinschaft. Diese Treffen umfassen:</p>
+          <ul>
+            <li>Gemeinsame Eucharistiefeier</li>
+            <li>Austausch über das geistliche Leben</li>
+            <li>Fortbildung (z.B. Vortrag über einen Heiligen oder ein Thema)</li>
+            <li>Gemeinsames Gebet (Stundengebet, Rosenkranz)</li>
+            <li>Brüderliche Begegnung</li>
+          </ul>
+
+          <h2>Geistliche Begleitung</h2>
+          
+          <p>Jedes OCDS-Mitglied sollte einen geistlichen Begleiter oder Beichtvater haben. Diese Person hilft bei der Unterscheidung, ermutigt auf dem Weg und korrigiert Fehlentwicklungen.</p>
+
+          <h2>Apostolat im säkularen Umfeld</h2>
+          
+          <p>Das Apostolat der Säkularen Karmeliten ist vor allem:</p>
+          <ul>
+            <li><strong>Gebet:</strong> Fürbitte für die Kirche, die Welt, die Priester</li>
+            <li><strong>Zeugnis:</strong> Ein Leben führen, das Christus widerspiegelt</li>
+            <li><strong>Dienst:</strong> In Familie, Beruf und Gesellschaft christliche Werte leben</li>
+            <li><strong>Verkündigung:</strong> Wo angemessen, von der eigenen Berufung Zeugnis geben</li>
+          </ul>
+
+          <div class="info-box vorsicht">
+            <div class="info-box-title">Wichtig</div>
+            <p>Der säkulare Karmelit zieht sich nicht aus der Welt zurück, sondern heiligt die Welt von innen heraus. Beruf, Familie, Freundschaften - all das bleibt bestehen und wird zum Ort der Heiligung.</p>
+          </div>
+
+          <h2>Jahresrhythmus</h2>
+          
+          <ul>
+            <li><strong>16. Juli:</strong> Fest Unserer Lieben Frau vom Berge Karmel (Skapulierfest)</li>
+            <li><strong>15. Oktober:</strong> Hl. Teresa von Ávila</li>
+            <li><strong>14. Dezember:</strong> Hl. Johannes vom Kreuz</li>
+            <li><strong>1. Oktober:</strong> Hl. Therese vom Kinde Jesu</li>
+            <li><strong>9. August:</strong> Hl. Edith Stein (Teresa Benedicta vom Kreuz)</li>
+          </ul>
+
+          <p>Darüber hinaus: jährliche Exerzitien (empfohlen 5-8 Tage), Einkehrtage, gemeinsame Wallfahrten.</p>
+        </div>
+      </div>
+
+      <!-- HEILIGE SECTION -->
+      <div id="heilige" class="section">
+        <div class="content-wrapper">
+          <h1>Heilige des Karmel</h1>
+          
+          <p class="lead">Die großen Heiligen des Karmel sind nicht nur historische Figuren, sondern lebendige Lehrer und Begleiter auf dem geistlichen Weg.</p>
+
+          <h2>Teresa von Ávila (1515-1582)</h2>
+          
+          <p><strong>Kirchenlehrerin, Ordensfrau, Reformerin</strong></p>
+          
+          <p>Teresa wurde in Ávila, Spanien, geboren und trat mit 20 Jahren in den Karmel ein. Nach Jahren der Mittelmäßigkeit erlebte sie mit 39 Jahren eine tiefe Bekehrung, die sie zum inneren Gebet führte. Sie reformierte den Karmel und gründete 17 Klöster der "Unbeschuhten Karmelitinnen".</p>
+          
+          <h3>Hauptthemen ihrer Lehre:</h3>
+          <ul>
+            <li><strong>Inneres Gebet:</strong> Der Kern des geistlichen Lebens</li>
+            <li><strong>Freundschaft mit Christus:</strong> Gebet als persönliche Beziehung</li>
+            <li><strong>Selbsterkenntnis:</strong> Die Wahrheit über sich selbst suchen</li>
+            <li><strong>Die Wohnungen:</strong> Der Weg der Seele zu Gott in sieben Stufen</li>
+          </ul>
+
+          <h3>Kernzitate:</h3>
+          <blockquote>
+            Das innere Gebet ist nichts anderes als ein Umgang in Freundschaft; ein häufiges Alleinsein mit dem, von dem wir wissen, dass er uns liebt.
+            <cite>Autobiographie 8,5</cite>
+          </blockquote>
+
+          <blockquote>
+            Christus hat keine Hände, nur unsere Hände, um seine Arbeit heute zu tun. Er hat keine Füße, nur unsere Füße, um Menschen auf seinen Weg zu führen.
+            <cite>Zugeschrieben</cite>
+          </blockquote>
+
+          <h3>Hauptwerke:</h3>
+          <ul>
+            <li><strong>Das Leben der heiligen Teresa von Jesus</strong> (Autobiographie)</li>
+            <li><strong>Weg der Vollkommenheit</strong></li>
+            <li><strong>Die Wohnungen der inneren Burg</strong></li>
+          </ul>
+
+          <hr style="margin: 3rem 0;">
+
+          <h2>Johannes vom Kreuz (1542-1591)</h2>
+          
+          <p><strong>Kirchenlehrer, Mystiker, Priester</strong></p>
+          
+          <p>Johannes wurde in Fontiveros, Spanien, geboren und trat als junger Mann in den Karmel ein. Zusammen mit Teresa reformierte er den männlichen Zweig des Ordens. Er erlitt Verfolgung und Gefangenschaft, aus der seine tiefsten mystischen Gedichte entstanden.</p>
+          
+          <h3>Hauptthemen seiner Lehre:</h3>
+          <ul>
+            <li><strong>Nada:</strong> Das Nichts als Weg zum Alles</li>
+            <li><strong>Dunkle Nacht:</strong> Die Läuterung von Sinnen und Geist</li>
+            <li><strong>Vereinigung mit Gott:</strong> Das höchste Ziel der Seele</li>
+            <li><strong>Loslösung:</strong> Frei werden von allen Anhänglichkeiten</li>
+          </ul>
+
+          <h3>Kernzitate:</h3>
+          <blockquote>
+            In der Abenddämmerung dieses Lebens wirst du geprüft werden in der Liebe.
+            <cite>Sprüche und Ratschläge</cite>
+          </blockquote>
+
+          <blockquote>
+            Um zum Besitz des Ganzen zu gelangen, sollst du nichts besitzen wollen in irgend etwas.
+            <cite>Aufstieg zum Berge Karmel I, 13,11</cite>
+          </blockquote>
+
+          <h3>Hauptwerke:</h3>
+          <ul>
+            <li><strong>Aufstieg zum Berge Karmel</strong></li>
+            <li><strong>Dunkle Nacht</strong></li>
+            <li><strong>Geistlicher Gesang</strong></li>
+            <li><strong>Lebendige Liebesflamme</strong></li>
+          </ul>
+
+          <hr style="margin: 3rem 0;">
+
+          <h2>Therese von Lisieux (1873-1897)</h2>
+          
+          <p><strong>Kirchenlehrerin, "Größte Heilige der Neuzeit" (Pius X)</strong></p>
+          
+          <p>Therese Martin wurde in Alençon, Frankreich, geboren. Mit 15 Jahren trat sie in den Karmel von Lisieux ein und starb mit nur 24 Jahren an Tuberkulose. Ihre Autobiographie "Geschichte einer Seele" wurde weltberühmt.</p>
+          
+          <h3>Hauptthemen ihrer Lehre:</h3>
+          <ul>
+            <li><strong>Der kleine Weg:</strong> Heiligkeit durch kleine Dinge</li>
+            <li><strong>Kindliches Vertrauen:</strong> Sich von Gott tragen lassen</li>
+            <li><strong>Liebe in allem:</strong> Die kleinste Handlung aus Liebe tun</li>
+            <li><strong>Hingabe:</strong> Sich Gott als Opfer der barmherzigen Liebe schenken</li>
+          </ul>
+
+          <h3>Kernzitate:</h3>
+          <blockquote>
+            Ich will meinen Himmel damit verbringen, auf Erden Gutes zu tun. Nach meinem Tode lasse ich einen Regen von Rosen fallen.
+            <cite>Letzte Gespräche</cite>
+          </blockquote>
+
+          <blockquote>
+            Miss ist Liebe nicht mit Gefühlen, sondern an den Opfern, die sie bringt.
+            <cite>Brief an Sr. Marie de Sacré-Coeur</cite>
+          </blockquote>
+
+          <h3>Hauptwerk:</h3>
+          <ul>
+            <li><strong>Geschichte einer Seele</strong> (Autobiographie)</li>
+            <li><strong>Letzte Gespräche</strong></li>
+            <li><strong>Briefe</strong></li>
+          </ul>
+
+          <hr style="margin: 3rem 0;">
+
+          <h2>Edith Stein (1891-1942)</h2>
+          
+          <p><strong>Ordensname: Teresa Benedicta vom Kreuz</strong><br>
+          <strong>Philosophin, Märtyrerin, Patronin Europas</strong></p>
+          
+          <p>Edith Stein wurde in eine jüdische Familie in Breslau geboren. Als brillante Philosophin und Schülerin Edmund Husserls konvertierte sie 1922 zum Katholizismus. 1933 trat sie in den Kölner Karmel ein. 1942 wurde sie in Auschwitz ermordet.</p>
+          
+          <h3>Hauptthemen ihrer Lehre:</h3>
+          <ul>
+            <li><strong>Kreuz und Leid:</strong> Die erlösende Kraft des Kreuzes</li>
+            <li><strong>Person und Wahrheit:</strong> Philosophische Durchdringung der menschlichen Person</li>
+            <li><strong>Frau:</strong> Die Würde und Berufung der Frau</li>
+            <li><strong>Wissenschaft und Glaube:</strong> Die Vereinbarkeit von Vernunft und Glaube</li>
+          </ul>
+
+          <h3>Kernzitat:</h3>
+          <blockquote>
+            Wer zu Christus gehört, muss den ganzen Weg Christi gehen - bis zum Kreuz und bis zur Verherrlichung.
+            <cite>Brief, Weihnachten 1938</cite>
+          </blockquote>
+
+          <h3>Hauptwerke:</h3>
+          <ul>
+            <li><strong>Endliches und ewiges Sein</strong></li>
+            <li><strong>Kreuzeswissenschaft</strong></li>
+            <li><strong>Die Frau</strong></li>
+          </ul>
+
+          <div class="cta-box">
+            <h2>Lernen Sie von den Heiligen</h2>
+            <p>Unsere Studienwege führen Sie systematisch durch die Werke dieser großen Lehrer.</p>
+            <a class="btn btn-primary" onclick="showSection('studienwege')">Zu den Studienwegen</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- GEBET SECTION -->
+      <div id="gebet" class="section">
+        <div class="content-wrapper">
+          <h1>Das innere Gebet</h1>
+          
+          <p class="lead">Das innere Gebet ist das Herzstück der karmelitanischen Spiritualität. Es ist ein stilles, liebendes Verweilen bei Gott, ein Gespräch von Herz zu Herz.</p>
+
+          <blockquote>
+            Das innere Gebet ist nach meinem Verständnis nichts anderes als ein Umgang in Freundschaft; ein häufiges Alleinsein mit dem, von dem wir wissen, dass er uns liebt.
+            <cite>Teresa von Ávila, Autobiographie 8,5</cite>
+          </blockquote>
+
+          <h2>Praktische Anleitung in 6 Schritten</h2>
+
+          <h3>1. Einen Ort wählen</h3>
+          <p>Suchen Sie einen ruhigen Platz, wo Sie ungestört sind. Das kann eine Zimmerecke, eine Kapelle oder ein Platz in der Natur sein.</p>
+
+          <h3>2. Eine Zeit festlegen</h3>
+          <p>Teresa empfiehlt mindestens eine halbe Stunde. Beginnen Sie mit 15-25 Minuten. Wichtiger als die Länge ist die Treue: täglich zur selben Zeit.</p>
+
+          <h3>3. Zur Ruhe kommen (2-3 Minuten)</h3>
+          <ul>
+            <li>Setzen Sie sich bequem, aber aufrecht</li>
+            <li>Schließen Sie die Augen oder senken Sie den Blick</li>
+            <li>Atmen Sie tief ein und aus</li>
+            <li>Sprechen Sie innerlich: "Herr, ich bin hier. Du bist hier."</li>
+          </ul>
+
+          <h3>4. Sich in die Gegenwart Gottes versetzen (5 Minuten)</h3>
+          <p>Dies ist der Kern. Sie können verschiedene Wege wählen:</p>
+          <ul>
+            <li><strong>Ein Schriftwort betrachten</strong> - Lesen Sie langsam einen Vers und verweilen Sie damit</li>
+            <li><strong>Eine Szene vergegenwärtigen</strong> - Stellen Sie sich vor, Sie sind bei Jesus</li>
+            <li><strong>Einfach bei Gott sein</strong> - Ohne Worte, nur liebende Aufmerksamkeit</li>
+          </ul>
+
+          <h3>5. Verweilen (15-20 Minuten)</h3>
+          <ul>
+            <li><strong>Wenn Gedanken kommen:</strong> Sanft zurückkehren zur Aufmerksamkeit auf Gott</li>
+            <li><strong>Wenn Trockenheit kommt:</strong> Bleiben Sie trotzdem da - gerade dann bewährt sich die Liebe</li>
+            <li><strong>Wenn Trost kommt:</strong> Nehmen Sie ihn an, aber suchen Sie nicht danach</li>
+          </ul>
+
+          <div class="info-box vorsicht">
+            <div class="info-box-title">Häufige Hindernisse</div>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Zerstreuung:</strong> Normal! Sanft zurückkehren, ohne sich zu ärgern</li>
+              <li><strong>Schläfrigkeit:</strong> Sitzen Sie aufrechter, öffnen Sie die Augen</li>
+              <li><strong>Ungeduld:</strong> Es geht um Beziehung, nicht um Erfolg</li>
+            </ul>
+          </div>
+
+          <h3>6. Abschluss (2-3 Minuten)</h3>
+          <ul>
+            <li>Danken Sie Gott für diese Zeit</li>
+            <li>Sprechen Sie ein Vaterunser</li>
+            <li>Nehmen Sie einen Gedanken mit in den Tag</li>
+          </ul>
+
+          <h2>Gebets-Timer (25 Minuten)</h2>
+          
+          <p>Nutzen Sie diesen Timer für Ihre Gebetszeit:</p>
+
+          <div class="timer-container">
+            <h3>Gebets-Timer</h3>
+            <div class="timer-display">
+              <span id="timer-minutes">25</span>:<span id="timer-seconds">00</span>
+            </div>
+            <div>
+              <label for="timer-duration">Dauer (Minuten):</label>
+              <input type="number" id="timer-duration" value="25" min="1" max="60" 
+                     style="width: 80px; padding: 0.5rem; margin-left: 0.5rem;">
+            </div>
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="timer-start">Start</button>
+              <button class="btn btn-secondary hidden" id="timer-pause">Pause</button>
+              <button class="btn btn-secondary" id="timer-reset">Zurücksetzen</button>
+            </div>
+          </div>
+
+          <div class="info-box praxis">
+            <div class="info-box-title">Empfohlene Zeitaufteilung (25 Minuten)</div>
+            <ul style="margin-bottom: 0;">
+              <li>Min 1-3: Zur Ruhe kommen</li>
+              <li>Min 4-8: Sich in Gottes Gegenwart versetzen</li>
+              <li>Min 9-22: Stilles Verweilen</li>
+              <li>Min 23-25: Abschluss mit Dank</li>
+            </ul>
+          </div>
+
+          <h2>Tipps für Anfänger</h2>
+
+          <h3>Beginnen Sie klein</h3>
+          <p>Besser 10 Minuten täglich als 60 Minuten einmal pro Woche.</p>
+
+          <h3>Wählen Sie eine feste Zeit</h3>
+          <p>"Nach dem Frühstück" oder "vor dem Schlafengehen" - so wird es zur Gewohnheit.</p>
+
+          <h3>Seien Sie geduldig</h3>
+          <p>Inneres Gebet ist eine Kunst, die wächst. Teresa sagt: "Am Anfang ist es mühsamer, aber die Frucht ist groß."</p>
+
+          <h3>Suchen Sie geistliche Begleitung</h3>
+          <p>Ein erfahrener Begleiter kann Ihnen helfen, den Weg zu klären.</p>
+        </div>
+      </div>
+
+      <!-- STUDIENWEGE SECTION -->
+      <div id="studienwege" class="section">
+        <div class="content-wrapper">
+          <h1>Studienwege zur OCDS-Formation</h1>
+
+          <p class="lead">Die Formation im Säkularen Orden der Unbeschuhten Karmeliten ist ein strukturierter Weg, der Sie schrittweise in die Tiefe der karmelitanischen Spiritualität führt.</p>
+
+          <div class="info-box normen">
+            <div class="info-box-title">Wichtiger Hinweis zur Verbindlichkeit</div>
+            <p style="margin-bottom: 0;">
+              Diese Studienwege dienen der <strong>persönlichen Vorbereitung und Vertiefung</strong>. 
+              Für die offizielle Formation im OCDS sind die Konstitutionen maßgeblich. 
+              Wenden Sie sich für den Beitritt an eine OCDS-Gemeinschaft in Ihrer Nähe.
+            </p>
+          </div>
+
+          <h2>Übersicht der Studienpfade</h2>
+
+          <div class="tile-grid">
+            <div class="tile">
+              <div style="font-size: 2rem; margin-bottom: 1rem;">📅</div>
+              <h3>Pfad A: 12-Wochen-Einführung</h3>
+              <p><strong>Für:</strong> Interessenten, Neulinge</p>
+              <p><strong>Dauer:</strong> 12 Wochen</p>
+              <p>Erste Schritte in die karmelitanische Spiritualität</p>
+            </div>
+
+            <div class="tile">
+              <div style="font-size: 2rem; margin-bottom: 1rem;">🌱</div>
+              <h3>Pfad B: 6-Monats-Kandidatur</h3>
+              <p><strong>Für:</strong> Aspiranten, Kandidaten</p>
+              <p><strong>Dauer:</strong> 6 Monate</p>
+              <p>Vertiefte Einführung mit monatlichen Modulen</p>
+            </div>
+
+            <div class="tile">
+              <div style="font-size: 2rem; margin-bottom: 1rem;">🌳</div>
+              <h3>Pfad C: 24-Monats-Formation</h3>
+              <p><strong>Für:</strong> Kandidaten vor zeitlicher Profess</p>
+              <p><strong>Dauer:</strong> 24 Monate</p>
+              <p>Intensive Formation mit systematischem Studium</p>
+            </div>
+          </div>
+
+          <h2>Pfad A — 12-Wochen-Einführung</h2>
+          
+          <p>Dieser Pfad richtet sich an alle, die den Karmel kennenlernen möchten.</p>
+
+          <div class="studienplan-tabelle">
+            <table>
+              <thead>
+                <tr>
+                  <th>Woche</th>
+                  <th>Thema</th>
+                  <th>Primärquelle</th>
+                  <th>Übung</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>W1</td>
+                  <td>Gegenwart Gottes</td>
+                  <td>Bruder Lorenz: Übung der Gegenwart</td>
+                  <td>3x täglich 1 Min Achtsamkeit</td>
+                </tr>
+                <tr>
+                  <td>W2</td>
+                  <td>Inneres Gebet (15-25 Min)</td>
+                  <td>Teresa: Autobiographie 8,5</td>
+                  <td>Täglich 15 Min stilles Gebet</td>
+                </tr>
+                <tr>
+                  <td>W3</td>
+                  <td>Lectio divina</td>
+                  <td>Anleitung zur heiligen Lesung</td>
+                  <td>Lectio mit einem Psalmvers</td>
+                </tr>
+                <tr>
+                  <td>W4</td>
+                  <td>Tugenden im Alltag</td>
+                  <td>Teresa: Weg der Vollkommenheit 4-10</td>
+                  <td>Eine Tugend pro Tag üben</td>
+                </tr>
+                <tr>
+                  <td>W5</td>
+                  <td>Teresa: Weg der Vollkommenheit</td>
+                  <td>Kapitel 16-28 (Gebet)</td>
+                  <td>Gebetserfahrungen aufschreiben</td>
+                </tr>
+                <tr>
+                  <td>W6</td>
+                  <td>Johannes: "nada"</td>
+                  <td>Aufstieg zum Berge Karmel I,13</td>
+                  <td>Tägliche Verzichtübung</td>
+                </tr>
+                <tr>
+                  <td>W7</td>
+                  <td>Therese: Geistliche Kindheit</td>
+                  <td>Geschichte einer Seele (letztes Kap)</td>
+                  <td>Vertrauensakte am Morgen</td>
+                </tr>
+                <tr>
+                  <td>W8</td>
+                  <td>Edith Stein: Person & Wahrheit</td>
+                  <td>Endliches und ewiges Sein (Auszug)</td>
+                  <td>Reflexion zur Berufung</td>
+                </tr>
+                <tr>
+                  <td>W9</td>
+                  <td>Stundengebet im Alltag</td>
+                  <td>Einführung ins Offizium</td>
+                  <td>Täglich Laudes oder Vesper</td>
+                </tr>
+                <tr>
+                  <td>W10</td>
+                  <td>Gemeinschaft & Sendung</td>
+                  <td>Konstitutionen Art. 12-15</td>
+                  <td>Gebet für die Gemeinschaft</td>
+                </tr>
+                <tr>
+                  <td>W11</td>
+                  <td>Marienfrömmigkeit im Karmel</td>
+                  <td>Skapulierverheißung</td>
+                  <td>Rosenkranz-Gesätz täglich</td>
+                </tr>
+                <tr>
+                  <td>W12</td>
+                  <td>Unterscheidung & nächster Schritt</td>
+                  <td>Gewissenserforschung</td>
+                  <td>Rückblick & Ausblick</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Pfad B — 6-Monats-Kandidatur</h2>
+          
+          <div class="studienplan-tabelle">
+            <table>
+              <thead>
+                <tr>
+                  <th>Monat</th>
+                  <th>Schwerpunkt</th>
+                  <th>Pflichtlektüre</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>M1</td>
+                  <td>Spiritualität & Regel</td>
+                  <td>Karmelregel, Konstitutionen Kap. I</td>
+                </tr>
+                <tr>
+                  <td>M2</td>
+                  <td>Gebetsleben</td>
+                  <td>Teresa: Autobiographie Kap. 8-13</td>
+                </tr>
+                <tr>
+                  <td>M3</td>
+                  <td>Gemeinschaft & Gehorsam</td>
+                  <td>Konstitutionen Kap. II</td>
+                </tr>
+                <tr>
+                  <td>M4</td>
+                  <td>Evangelische Räte säkular</td>
+                  <td>Johannes: Aufstieg I Kap. 1-15</td>
+                </tr>
+                <tr>
+                  <td>M5</td>
+                  <td>Apostolat & Berufung</td>
+                  <td>Therese: Geschichte einer Seele</td>
+                </tr>
+                <tr>
+                  <td>M6</td>
+                  <td>Prüfung & Vorbereitung</td>
+                  <td>Edith Stein: Kreuzeswissenschaft</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Pfad C — 24-Monats-Formation</h2>
+          
+          <p>Quartalsweise Schwerpunkte:</p>
+          <ol>
+            <li><strong>Q1:</strong> Teresa-Grundlagen (Weg der Vollkommenheit)</li>
+            <li><strong>Q2:</strong> Johannes: Läuterung & Freiheit (Aufstieg I-II)</li>
+            <li><strong>Q3:</strong> Therese: Vertrauen (Geschichte + Letzte Gespräche)</li>
+            <li><strong>Q4:</strong> Edith Stein: Person/Logos</li>
+            <li><strong>Q5:</strong> Liturgie + Teresa: Wohnungen IV-VII</li>
+            <li><strong>Q6:</strong> Tugendlehre + Johannes: Dunkle Nacht</li>
+            <li><strong>Q7:</strong> Geistliche Begleitung + Teresa: Wohnungen I-III</li>
+            <li><strong>Q8:</strong> Sendung im säkularen Umfeld</li>
+          </ol>
+
+          <div class="info-box praxis">
+            <div class="info-box-title">Pro Quartal vorgesehen:</div>
+            <ul style="margin-bottom: 0;">
+              <li>Klar definierte Lernziele</li>
+              <li>Primärkapitel mit Seitenangaben</li>
+              <li>Schriftliche Kurzreflexion (300-500 Wörter)</li>
+              <li>Bezug auf spezifische Konstitutionsartikel</li>
+            </ul>
+          </div>
+
+          <div class="cta-box">
+            <h2>Beginnen Sie Ihre Formation</h2>
+            <p>Wählen Sie einen Studienweg und starten Sie Ihre Reise in die Tiefe des Karmel.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ SECTION -->
+      <div id="faq" class="section">
+        <div class="content-wrapper">
+          <h1>Häufig gestellte Fragen (FAQ)</h1>
+          
+          <p class="lead">Antworten auf die wichtigsten Fragen zum OCDS und zum Beitritt.</p>
+
+          <h2>Was ist der OCDS?</h2>
+          <p>Der Säkulare Orden der Unbeschuhten Karmeliten (OCDS) ist eine Gemeinschaft von Laien und Klerikern, die nach der Regel und dem Geist des Karmel in ihrem weltlichen Leben streben. Mitglieder leben nicht im Kloster, sondern in ihren Familien und Berufen.</p>
+
+          <h2>Wie wird man Mitglied des OCDS?</h2>
+          <p>Der Weg zum OCDS führt über mehrere Stufen:</p>
+          <ol>
+            <li><strong>Interessent:</strong> Sie lernen den Karmel kennen</li>
+            <li><strong>Aspirant:</strong> 6-12 Monate erste Einführung</li>
+            <li><strong>Kandidat:</strong> Mindestens 2 Jahre Formation</li>
+            <li><strong>Zeitliche Profess:</strong> Versprechen für 2-3 Jahre</li>
+            <li><strong>Ewige Profess:</strong> Endgültiges Versprechen</li>
+          </ol>
+
+          <h2>Welche Verpflichtungen habe ich als OCDS-Mitglied?</h2>
+          <ul>
+            <li>Mindestens 30 Minuten inneres Gebet täglich</li>
+            <li>Liturgie der Stunden (mindestens Laudes und Vesper)</li>
+            <li>Monatliche Gemeinschaftstreffen</li>
+            <li>Studium der karmelitanischen Spiritualität</li>
+            <li>Leben nach den evangelischen Räten in säkularer Form</li>
+          </ul>
+
+          <h2>Muss ich ledig oder zölibatär leben?</h2>
+          <p><strong>Nein!</strong> Säkulare Karmeliten können verheiratet sein, Kinder haben und einen Beruf ausüben. Die Berufung zum OCDS ist mit einem normalen weltlichen Leben vereinbar.</p>
+
+          <h2>Kostet die Mitgliedschaft etwas?</h2>
+          <p>Es gibt keine Mitgliedsbeiträge im klassischen Sinn. Allerdings werden Mitglieder ermutigt, die Gemeinschaft nach ihren Möglichkeiten zu unterstützen (z.B. für gemeinsame Treffen, Materialien, Exerzitien).</p>
+
+          <h2>Gibt es eine Altersgrenze?</h2>
+          <p>Das Mindestalter für die Aufnahme als Kandidat ist in der Regel 18 Jahre. Nach oben gibt es keine feste Grenze, aber man sollte realistisch einschätzen können, ob man die Verpflichtungen über Jahre hinweg erfüllen kann.</p>
+
+          <h2>Wie finde ich eine OCDS-Gemeinschaft in meiner Nähe?</h2>
+          <p>Kontaktieren Sie:</p>
+          <ul>
+            <li>Das nächste Karmelkloster in Ihrer Region</li>
+            <li>Die Provinzleitung der Unbeschuhten Karmeliten in Deutschland</li>
+            <li>Die offizielle Website des OCDS Deutschland</li>
+          </ul>
+
+          <h2>Kann ich auch ohne Gemeinschaft OCDS-Mitglied werden?</h2>
+          <p>Die Zugehörigkeit zu einer lokalen Gemeinschaft ist wesentlich für das Leben im OCDS. In Ausnahmefällen (z.B. bei großer geografischer Entfernung) können andere Lösungen gefunden werden, aber das ist nicht der Regelfall.</p>
+
+          <h2>Wie viel Zeit muss ich täglich investieren?</h2>
+          <p>Realistisch sollten Sie rechnen mit:</p>
+          <ul>
+            <li>30 Minuten inneres Gebet</li>
+            <li>30-45 Minuten Stundengebet (Laudes, Vesper, ggf. Komplet)</li>
+            <li>Zeit für Studium (flexibel, aber regelmäßig)</li>
+            <li>Monatliches Gemeinschaftstreffen (3-4 Stunden)</li>
+          </ul>
+          <p>Insgesamt etwa 1-1,5 Stunden täglich plus das monatliche Treffen.</p>
+
+          <h2>Was, wenn ich die Verpflichtungen nicht erfüllen kann?</h2>
+          <p>Das Leben ist dynamisch. Krankheit, familiäre Krisen, berufliche Belastungen - all das kann vorkommen. In solchen Zeiten ist die Gemeinschaft da, um zu unterstützen. Wichtig ist die grundsätzliche Treue und der Wille, den Weg zu gehen.</p>
+
+          <h2>Kann ich wieder austreten?</h2>
+          <p>Ja. Auch nach der Profess ist ein Austritt möglich, wenn man erkennt, dass diese Berufung nicht die eigene ist.</p>
+
+          <h2>Was ist der Unterschied zwischen OCDS und dem Dritten Orden?</h2>
+          <p>Der OCDS <em>ist</em> der Dritte Orden des Karmel (neben dem Ersten Orden der Mönche und dem Zweiten Orden der Nonnen). "Dritter Orden" ist die ältere Bezeichnung, "Säkularer Orden" die neuere.</p>
+
+          <h2>Muss ich katholisch sein?</h2>
+          <p>Ja, die Mitgliedschaft im OCDS setzt die Taufe und die Zugehörigkeit zur katholischen Kirche voraus.</p>
+
+          <div class="cta-box">
+            <h2>Noch Fragen?</h2>
+            <p>Kontaktieren Sie eine OCDS-Gemeinschaft in Ihrer Nähe oder ein Karmelkloster für weitere Informationen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Über diese Website</h4>
+          <p style="font-size: 0.95rem;">
+            Diese Website dient der Bildung und Information über den Säkularen Orden der Unbeschuhten Karmeliten in Deutschland. Verbindlich sind die offiziellen Dokumente des Ordens.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Schnellzugriff</h4>
+          <p style="font-size: 0.95rem;">
+            <a onclick="showSection('spiritualitaet')">Spiritualität</a><br>
+            <a onclick="showSection('studienwege')">Studienwege</a><br>
+            <a onclick="showSection('heilige')">Heilige</a><br>
+            <a onclick="showSection('faq')">FAQ</a>
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Hinweis</h4>
+          <p style="font-size: 0.95rem;">
+            Diese Website verwendet localStorage nur für Ihren Lernfortschritt. Es werden keine Tracking-Cookies gesetzt.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 OCDS Formation Deutschland. 
+          Alle Zitate aus den Werken der Karmelheiligen dienen der Bildung.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===================================================================
+    // OCDS Formation Deutschland - JavaScript
+    // ===================================================================
+    
+    // Navigation
+    function showSection(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      
+      // Show selected section
+      document.getElementById(sectionId).classList.add('active');
+      
+      // Update nav active state
+      document.querySelectorAll('.main-nav a').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+      
+      // Close mobile nav if open
+      document.getElementById('mainNav').classList.remove('active');
+    }
+    
+    function toggleNav() {
+      document.getElementById('mainNav').classList.toggle('active');
+    }
+    
+    // Timer
+    class PrayerTimer {
+      constructor() {
+        this.duration = 25 * 60;
+        this.remaining = this.duration;
+        this.isRunning = false;
+        this.interval = null;
+        
+        this.initElements();
+        this.attachEvents();
+      }
+      
+      initElements() {
+        this.minutesEl = document.getElementById('timer-minutes');
+        this.secondsEl = document.getElementById('timer-seconds');
+        this.startBtn = document.getElementById('timer-start');
+        this.pauseBtn = document.getElementById('timer-pause');
+        this.resetBtn = document.getElementById('timer-reset');
+        this.durationInput = document.getElementById('timer-duration');
+      }
+      
+      attachEvents() {
+        this.startBtn.addEventListener('click', () => this.start());
+        this.pauseBtn.addEventListener('click', () => this.pause());
+        this.resetBtn.addEventListener('click', () => this.reset());
+        this.durationInput.addEventListener('change', (e) => {
+          const minutes = parseInt(e.target.value) || 25;
+          this.duration = minutes * 60;
+          if (!this.isRunning) {
+            this.remaining = this.duration;
+            this.updateDisplay();
+          }
+        });
+      }
+      
+      start() {
+        if (this.isRunning) return;
+        
+        this.isRunning = true;
+        this.startBtn.classList.add('hidden');
+        this.pauseBtn.classList.remove('hidden');
+        
+        this.interval = setInterval(() => {
+          this.remaining--;
+          this.updateDisplay();
+          
+          if (this.remaining <= 0) {
+            this.complete();
+          }
+        }, 1000);
+      }
+      
+      pause() {
+        this.isRunning = false;
+        clearInterval(this.interval);
+        this.startBtn.classList.remove('hidden');
+        this.pauseBtn.classList.add('hidden');
+      }
+      
+      reset() {
+        this.pause();
+        this.remaining = this.duration;
+        this.updateDisplay();
+      }
+      
+      updateDisplay() {
+        const minutes = Math.floor(this.remaining / 60);
+        const seconds = this.remaining % 60;
+        
+        this.minutesEl.textContent = minutes.toString().padStart(2, '0');
+        this.secondsEl.textContent = seconds.toString().padStart(2, '0');
+      }
+      
+      complete() {
+        this.pause();
+        this.playBell();
+        alert('Die Gebetszeit ist vollendet. ✝');
+        this.reset();
+      }
+      
+      playBell() {
+        try {
+          const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+          const oscillator = audioContext.createOscillator();
+          const gainNode = audioContext.createGain();
+          
+          oscillator.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+          
+          oscillator.frequency.value = 800;
+          oscillator.type = 'sine';
+          
+          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+          
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 1);
+        } catch (e) {
+          console.log('Audio nicht verfügbar');
+        }
+      }
+    }
+    
+    // Initialize timer when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        new PrayerTimer();
+      });
+    } else {
+      new PrayerTimer();
+    }
+  </script>
+</body>
+</html>
